@@ -251,9 +251,8 @@
       audioEl.play().then(function(){ setPlaying(true); setAutoScroll(true); }).catch(function(){});
     }
   }
-  introEl.addEventListener('click', function(){ dismissIntro(); tryStartAudioFromGesture(); });
-  introEl.addEventListener('touchend', function(e){ e.preventDefault(); dismissIntro(); tryStartAudioFromGesture(); }, { passive:false });
-  setTimeout(dismissIntro, 3600);
+  introEl.addEventListener('click', function(){ dismissIntro(); tryStartAudioFromGesture(); enableDeviceTilt(); });
+  introEl.addEventListener('touchend', function(e){ e.preventDefault(); dismissIntro(); tryStartAudioFromGesture(); enableDeviceTilt(); }, { passive:false });
 
   // ---------- Background decor ----------
   function buildStars(){
@@ -343,6 +342,19 @@
     var x = Math.max(-1, Math.min(1, (e.gamma||0)/30));
     var y = Math.max(-1, Math.min(1, (e.beta||0)/30));
     applyTilt(x,y);
+  }
+  var tiltPermissionRequested = false;
+  function enableDeviceTilt(){
+    if (tiltPermissionRequested) return;
+    tiltPermissionRequested = true;
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if (r === 'granted') window.addEventListener('deviceorientation', onOrient);
+        else tiltPermissionRequested = false;
+      }).catch(function(){ tiltPermissionRequested = false; });
+    } else if (typeof DeviceOrientationEvent !== 'undefined') {
+      window.addEventListener('deviceorientation', onOrient);
+    }
   }
 
   // ---------- Memories ----------
@@ -610,13 +622,7 @@
   enterBtn.addEventListener('click', function(){
     enterBtn.style.display = 'none';
     scrollHint.style.display = 'block';
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      DeviceOrientationEvent.requestPermission().then(function(r){
-        if (r === 'granted') window.addEventListener('deviceorientation', onOrient);
-      }).catch(function(){});
-    } else {
-      window.addEventListener('deviceorientation', onOrient);
-    }
+    enableDeviceTilt();
     var a = $('#audioEl');
     if (a && a.src) {
       a.play().then(function(){ setPlaying(true); setAutoScroll(true); }).catch(function(){});
