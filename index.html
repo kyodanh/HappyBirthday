@@ -328,20 +328,42 @@
   // ---------- Hero tilt + global holo-foil tilt (drives all TCG-style cards) ----------
   var tiltWrap = $('#heroTiltWrap');
   var rootEl = document.documentElement;
+  tiltWrap.style.transition = 'none'; // JS-side easing (below) replaces the CSS transition to avoid double-smoothing lag
   function applyTilt(x, y){
     tiltWrap.style.transform = 'perspective(900px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';
     rootEl.style.setProperty('--tcg-x', x.toFixed(3));
     rootEl.style.setProperty('--tcg-y', y.toFixed(3));
   }
+  // Raw sensor/mouse input is noisy and fires at an uneven rate, especially deviceorientation
+  // on phones — so instead of applying it directly, it's stored as a target and eased toward
+  // every animation frame. That decouples the visible motion from input jitter/frequency.
+  var tiltTargetX = 0, tiltTargetY = 0;
+  var tiltCurX = 0, tiltCurY = 0;
+  var tiltRafRunning = false;
+  var TILT_EASE = 0.08;
+  function tickTilt(){
+    tiltCurX += (tiltTargetX - tiltCurX) * TILT_EASE;
+    tiltCurY += (tiltTargetY - tiltCurY) * TILT_EASE;
+    applyTilt(tiltCurX, tiltCurY);
+    if (Math.abs(tiltTargetX - tiltCurX) > 0.0005 || Math.abs(tiltTargetY - tiltCurY) > 0.0005) {
+      requestAnimationFrame(tickTilt);
+    } else {
+      tiltRafRunning = false;
+    }
+  }
+  function setTiltTarget(x, y){
+    tiltTargetX = x; tiltTargetY = y;
+    if (!tiltRafRunning) { tiltRafRunning = true; requestAnimationFrame(tickTilt); }
+  }
   window.addEventListener('mousemove', function(e){
     var x = (e.clientX/window.innerWidth - 0.5)*2;
     var y = (e.clientY/window.innerHeight - 0.5)*2;
-    applyTilt(x,y);
+    setTiltTarget(x,y);
   });
   function onOrient(e){
     var x = Math.max(-1, Math.min(1, (e.gamma||0)/30));
     var y = Math.max(-1, Math.min(1, (e.beta||0)/30));
-    applyTilt(x,y);
+    setTiltTarget(x,y);
   }
   var tiltPermissionRequested = false;
   function enableDeviceTilt(){
@@ -391,7 +413,7 @@
       cardOuter.style.cssText = 'flex:none; width:300px; max-width:80vw; height:420px; perspective:1400px; cursor:pointer; animation:floatCard 6s ease-in-out infinite; animation-delay:'+floatDelay+'s;';
 
       var tiltLayer = document.createElement('div');
-      tiltLayer.style.cssText = 'width:100%; height:100%; transform-style:preserve-3d; transition:transform .15s ease-out; transform:rotateX(calc(var(--tcg-y,0) * -8deg)) rotateY(calc(var(--tcg-x,0) * 10deg));';
+      tiltLayer.style.cssText = 'width:100%; height:100%; transform-style:preserve-3d; transform:rotateX(calc(var(--tcg-y,0) * -8deg)) rotateY(calc(var(--tcg-x,0) * 10deg));';
 
       var cardInner = document.createElement('div');
       cardInner.style.cssText = 'position:relative; width:100%; height:100%; transition:transform 1s cubic-bezier(0.22,1,0.36,1); transform-style:preserve-3d; will-change:transform;';
