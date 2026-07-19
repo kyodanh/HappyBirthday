@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a0f26" />
+<title>Tạo mã QR — Thiệp sinh nhật</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="assets/qrcode.js"></script>
+<style>
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; padding:40px 20px calc(env(safe-area-inset-bottom,0px) + 40px);
+    background:linear-gradient(165deg,#1a0f26 0%,#221530 45%,#160d20 100%);
+    font-family:'Jost',sans-serif; color:#f3e9f6;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+  h1 {
+    font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(28px,6vw,42px);
+    margin:0 0 8px; background:linear-gradient(90deg,#f3e9f6,#e8b4d8,#f3e9f6); background-size:200% auto;
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  p.sub { color:rgba(243,233,246,0.7); max-width:440px; line-height:1.6; margin:0 0 28px; font-size:14px; }
+  .panel {
+    width:100%; max-width:420px; background:rgba(255,255,255,0.05); border:1px solid rgba(232,180,216,0.3);
+    border-radius:20px; padding:24px; backdrop-filter:blur(6px);
+  }
+  label { display:block; text-align:left; font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#e8b4d8; margin-bottom:8px; }
+  input[type=text] {
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid rgba(232,180,216,0.35);
+    background:rgba(0,0,0,0.25); color:#f3e9f6; font-size:14px; margin-bottom:16px;
+  }
+  input[type=text]:focus { outline:2px solid #e8b4d8; }
+  button {
+    width:100%; padding:14px; border-radius:999px; border:1px solid rgba(232,180,216,0.5);
+    background:rgba(232,180,216,0.15); color:#f3e9f6; font-size:14px; letter-spacing:0.05em; cursor:pointer;
+  }
+  button:active { background:rgba(232,180,216,0.28); }
+  #qrWrap {
+    margin-top:26px; display:none; flex-direction:column; align-items:center; gap:16px;
+  }
+  #qrCard {
+    background:#fff; padding:18px; border-radius:18px; box-shadow:0 20px 50px -18px rgba(0,0,0,0.6);
+  }
+  #qrCard img { display:block; width:240px; height:240px; image-rendering:pixelated; }
+  #downloadBtn {
+    display:inline-block; text-decoration:none; padding:12px 26px; border-radius:999px;
+    border:1px solid rgba(232,180,216,0.5); background:rgba(255,255,255,0.08); color:#f3e9f6; font-size:13px;
+  }
+  .hint { font-size:12px; color:rgba(243,233,246,0.5); max-width:380px; line-height:1.6; }
+</style>
+</head>
+<body>
+  <h1>Tạo mã QR cho thiệp</h1>
+  <p class="sub">Nhập link thiệp sinh nhật sau khi đã đăng web (deploy) lên. Mã QR sẽ được tạo ngay trên máy, không cần server ngoài — quét là mở thẳng thiệp.</p>
+
+  <div class="panel">
+    <label for="urlInput">Link trang thiệp (index.html)</label>
+    <input type="text" id="urlInput" placeholder="https://ten-mien-cua-ban.com/index.html">
+    <button id="genBtn">✦ Tạo mã QR ✦</button>
+  </div>
+
+  <div id="qrWrap">
+    <div id="qrCard"></div>
+    <a id="downloadBtn" download="thiep-qr.png">⬇ Tải ảnh QR</a>
+    <div class="hint">In mã QR này ra thiệp giấy, hoặc gửi qua tin nhắn — khi quét sẽ mở thẳng thiệp sinh nhật.</div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  var input = document.getElementById('urlInput');
+  var genBtn = document.getElementById('genBtn');
+  var qrWrap = document.getElementById('qrWrap');
+  var qrCard = document.getElementById('qrCard');
+  var downloadBtn = document.getElementById('downloadBtn');
+
+  // Best-effort default: same origin/path as this page, sibling index.html.
+  try {
+    if (location.protocol.indexOf('http') === 0) {
+      input.value = new URL('./index.html', location.href).href;
+    }
+  } catch(e) {}
+
+  function generate(){
+    var text = input.value.trim();
+    if (!text) { input.focus(); return; }
+    var qr = qrcode(0, 'M'); // typeNumber 0 = auto-detect smallest size
+    qr.addData(text);
+    qr.make();
+    qrCard.innerHTML = qr.createImgTag(8, 8);
+    var img = qrCard.querySelector('img');
+    img.alt = 'Mã QR thiệp sinh nhật';
+    downloadBtn.href = img.src;
+    qrWrap.style.display = 'flex';
+  }
+
+  genBtn.addEventListener('click', generate);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') generate(); });
+
+  if (input.value) generate();
+})();
+</script>
+</body>
+</html>

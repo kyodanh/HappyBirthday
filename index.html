@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#1a0f26" />
+<title>Chúc mừng sinh nhật — Em iu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  @keyframes drift { 0%{ transform: translateY(0) translateX(0); opacity:0.15 } 50%{ opacity:0.9 } 100%{ transform: translateY(-140vh) translateX(30px); opacity:0.1 } }
+  @keyframes pulseGlow { 0%,100%{ opacity:0.5; transform:scale(1) } 50%{ opacity:1; transform:scale(1.08) } }
+  @keyframes shimmerText { 0%{ background-position: 0% 50% } 100%{ background-position: 200% 50% } }
+  @keyframes floatCard { 0%,100%{ transform: translateY(0px) } 50%{ transform: translateY(-10px) } }
+  @keyframes holoSheen { 0%{ background-position: 0% 50% } 100%{ background-position: 300% 50% } }
+  @keyframes revealPop { 0%{ transform:scale(0.9) } 55%{ transform:scale(1.04) } 100%{ transform:scale(1) } }
+  @keyframes qPulse { 0%,100%{ opacity:0.55; transform:scale(1) } 50%{ opacity:1; transform:scale(1.12) } }
+  @keyframes critterBounce { 0%,100%{ transform:translateY(0) rotate(-4deg) } 50%{ transform:translateY(-22px) rotate(4deg) } }
+  @keyframes confettiFall { 0%{ transform:translate(0,0) rotate(0deg); opacity:1 } 100%{ transform:translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity:0 } }
+  @keyframes auroraDriftA { 0%{ transform:translate(-10%,-6%) scale(1) } 50%{ transform:translate(8%,10%) scale(1.15) } 100%{ transform:translate(-10%,-6%) scale(1) } }
+  @keyframes auroraDriftB { 0%{ transform:translate(6%,8%) scale(1.1) } 50%{ transform:translate(-8%,-10%) scale(1) } 100%{ transform:translate(6%,8%) scale(1.1) } }
+  @keyframes starTwinkle { 0%,100%{ opacity:0.15 } 50%{ opacity:0.95 } }
+  @keyframes marqueeScroll { 0%{ transform:translateX(0) } 100%{ transform:translateX(-50%) } }
+  #finaleMontageTrack:hover, #finaleMontageTrack:active { animation-play-state:paused; }
+  @media (max-width:480px){ #finaleMontageTrack img { height:96px !important; } }
+
+  @keyframes introWave { 0%,100%{ transform:rotate(0deg) } 25%{ transform:rotate(-22deg) } 50%{ transform:rotate(14deg) } 75%{ transform:rotate(-10deg) } }
+  @keyframes introBlink { 0%,92%,100%{ transform:scaleY(1) } 96%{ transform:scaleY(0.1) } }
+  @keyframes introBob { 0%,100%{ transform:translateY(0) } 50%{ transform:translateY(-10px) } }
+  @keyframes introSparkle { 0%{ transform:scale(0) rotate(0deg); opacity:0 } 40%{ opacity:1 } 100%{ transform:scale(1.4) rotate(90deg); opacity:0 } }
+  @keyframes introFadeUp { 0%{ opacity:0; transform:translateY(16px) } 100%{ opacity:1; transform:translateY(0) } }
+  @keyframes introDot { 0%,100%{ opacity:0.25 } 50%{ opacity:1 } }
+
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:#150e1c; overscroll-behavior-y:none; }
+  ::selection { background:#e8b4d8; color:#1a1220 }
+  button, input { font-family:inherit; }
+  img { -webkit-user-drag:none; user-select:none; }
+</style>
+</head>
+<body>
+
+<div id="app" style="position:relative; width:100%; min-height:100vh; background:linear-gradient(165deg,#1a0f26 0%,#221530 45%,#160d20 100%); font-family:'Jost',sans-serif; color:#f3e9f6; overflow-x:hidden;">
+
+  <video id="bgVideo" autoplay loop muted playsinline style="position:fixed; inset:0; width:100%; height:100%; object-fit:cover; filter:blur(3px) brightness(0.6) saturate(1.1); opacity:0; pointer-events:none; transform:scale(1.1); transition:opacity 0.6s ease;"></video>
+
+  <div style="position:fixed; inset:0; pointer-events:none; overflow:hidden;">
+    <div style="position:absolute; width:70vw; height:70vw; left:-15%; top:-10%; border-radius:50%; background:radial-gradient(circle, rgba(232,180,216,0.16), transparent 70%); filter:blur(40px); animation:auroraDriftA 22s ease-in-out infinite;"></div>
+    <div style="position:absolute; width:60vw; height:60vw; right:-15%; bottom:-10%; border-radius:50%; background:radial-gradient(circle, rgba(255,217,160,0.13), transparent 70%); filter:blur(40px); animation:auroraDriftB 26s ease-in-out infinite;"></div>
+    <div style="position:absolute; width:50vw; height:50vw; left:30%; top:35%; border-radius:50%; background:radial-gradient(circle, rgba(201,168,255,0.12), transparent 70%); filter:blur(50px); animation:auroraDriftA 30s ease-in-out infinite reverse;"></div>
+  </div>
+
+  <div id="starsLayer" style="position:fixed; inset:0; pointer-events:none; overflow:hidden;"></div>
+  <div style="position:fixed; inset:0; pointer-events:none; opacity:0.045; background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E&quot;);"></div>
+  <div id="confettiLayer" style="position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden;"></div>
+  <div id="crittersLayer" style="position:absolute; inset:0; pointer-events:none;"></div>
+  <div id="particlesLayer" style="position:absolute; inset:0; pointer-events:none; overflow:hidden;"></div>
+
+  <div style="position:fixed; top:calc(env(safe-area-inset-top,0px) + 14px); right:calc(env(safe-area-inset-right,0px) + 14px); z-index:50; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:8px; max-width:78vw;">
+    <button id="playBtn" style="display:none; width:38px; height:38px; border-radius:50%; border:1px solid rgba(232,180,216,0.35); background:rgba(255,255,255,0.08); color:#f3e9f6; font-size:14px; cursor:pointer; backdrop-filter:blur(6px);">▶</button>
+    <button id="autoScrollBtn" style="background:rgba(255,255,255,0.08); border:1px solid rgba(232,180,216,0.35); color:#f3e9f6; font-size:12px; padding:9px 14px; border-radius:999px; cursor:pointer; backdrop-filter:blur(6px); white-space:nowrap;">▼ Tự cuộn</button>
+  </div>
+  <audio id="audioEl" loop></audio>
+
+  <section data-screen="hero" style="position:relative; height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:0 24px; perspective:1000px;">
+    <div style="position:absolute; top:18%; width:220px; height:220px; border-radius:50%; background:radial-gradient(circle, rgba(232,180,216,0.18), transparent 72%); animation:pulseGlow 5s ease-in-out infinite; filter:blur(18px);"></div>
+
+    <div id="heroTiltWrap" style="transition:transform 0.15s ease-out; display:flex; flex-direction:column; align-items:center; gap:18px;">
+      <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:17px; letter-spacing:0.35em; text-transform:uppercase; color:#e8b4d8; opacity:0.85;">Một điều bất ngờ cho</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:clamp(48px,11vw,96px); font-weight:600; line-height:1; background:linear-gradient(90deg,#f3e9f6,#e8b4d8,#f3e9f6); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmerText 6s linear infinite;">Em iu</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:rgba(243,233,246,0.75);">từ Ông Chã Húi Danh , với tất cả yêu thương</div>
+    </div>
+
+    <button id="enterBtn" style="margin-top:56px; padding:16px 38px; border-radius:999px; border:1px solid rgba(232,180,216,0.5); background:rgba(232,180,216,0.1); color:#f3e9f6; font-size:14px; letter-spacing:0.08em; cursor:pointer; backdrop-filter:blur(6px);">✦ Chạm để mở lời chúc ✦</button>
+    <div id="scrollHint" style="display:none; margin-top:56px; font-size:12px; letter-spacing:0.3em; text-transform:uppercase; color:rgba(243,233,246,0.4);">↓ cuộn xuống ↓</div>
+  </section>
+
+  <div id="memoriesRoot"></div>
+
+  <section data-screen="finale" style="min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:80px 24px; position:relative;">
+    <div style="position:absolute; inset:0; background:radial-gradient(circle at 50% 40%, rgba(232,180,216,0.08), transparent 65%); pointer-events:none;"></div>
+    <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; letter-spacing:0.3em; text-transform:uppercase; color:#e8b4d8; margin-bottom:22px;">Cuối cùng thì</div>
+    <div style="font-family:'Cormorant Garamond',serif; font-size:clamp(32px,6vw,58px); font-weight:600; line-height:1.25; max-width:820px; color:#f9ecff;">
+      Chúc em iu sinh nhật vui vẻ nhen 🎂
+    </div>
+    <div style="margin-top:26px; font-size:17px; line-height:1.8; color:rgba(243,233,246,0.75); max-width:560px;">
+      Mong năm mới của em thật nhiều niềm vui, sức khoẻ, và luôn có anh ở bên. Yêu em thật nhiều.
+    </div>
+
+    <div style="margin-top:40px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:13px; letter-spacing:0.3em; text-transform:uppercase; color:#e8b4d8; opacity:0.85;">Những khoảnh khắc của mình</div>
+    <div id="finaleMontage" style="position:relative; width:100%; max-width:920px; margin-top:16px; overflow:hidden; -webkit-mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image:linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);">
+      <div id="finaleMontageTrack" style="display:flex; align-items:center; gap:14px; width:max-content; will-change:transform;"></div>
+    </div>
+
+    <div style="margin-top:36px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:20px; color:#e8b4d8;">— Ông Chả Húi</div>
+  </section>
+
+</div>
+
+<div id="intro" style="position:fixed; inset:0; z-index:200; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; overflow:hidden; background:radial-gradient(circle at 50% 32%, rgba(232,180,216,0.16), transparent 62%), linear-gradient(165deg,#1a0f26 0%,#221530 45%,#160d20 100%); cursor:pointer;">
+  <div style="position:absolute; width:65vw; height:65vw; max-width:420px; max-height:420px; left:-18%; top:-12%; border-radius:50%; background:radial-gradient(circle, rgba(232,180,216,0.18), transparent 70%); filter:blur(40px); animation:auroraDriftA 20s ease-in-out infinite; pointer-events:none;"></div>
+  <div style="position:absolute; width:60vw; height:60vw; max-width:400px; max-height:400px; right:-16%; bottom:-12%; border-radius:50%; background:radial-gradient(circle, rgba(255,217,160,0.14), transparent 70%); filter:blur(40px); animation:auroraDriftB 24s ease-in-out infinite; pointer-events:none;"></div>
+
+  <div style="position:absolute; inset:0; pointer-events:none;">
+    <div style="position:absolute; left:12%; top:18%; width:3px; height:3px; border-radius:50%; background:#fff; animation:starTwinkle 3.1s ease-in-out infinite;"></div>
+    <div style="position:absolute; left:82%; top:14%; width:2px; height:2px; border-radius:50%; background:#fff; animation:starTwinkle 2.6s ease-in-out infinite; animation-delay:0.5s;"></div>
+    <div style="position:absolute; left:88%; top:30%; width:3px; height:3px; border-radius:50%; background:#fff; animation:starTwinkle 3.6s ease-in-out infinite; animation-delay:1.1s;"></div>
+    <div style="position:absolute; left:8%; top:38%; width:2px; height:2px; border-radius:50%; background:#fff; animation:starTwinkle 2.9s ease-in-out infinite; animation-delay:1.6s;"></div>
+    <div style="position:absolute; left:20%; top:70%; width:3px; height:3px; border-radius:50%; background:#fff; animation:starTwinkle 3.3s ease-in-out infinite; animation-delay:0.3s;"></div>
+    <div style="position:absolute; right:14%; top:66%; width:2px; height:2px; border-radius:50%; background:#fff; animation:starTwinkle 2.7s ease-in-out infinite; animation-delay:0.9s;"></div>
+    <div style="position:absolute; left:50%; top:8%; width:2px; height:2px; border-radius:50%; background:#fff; animation:starTwinkle 3.8s ease-in-out infinite; animation-delay:2s;"></div>
+    <div style="position:absolute; right:22%; bottom:16%; width:3px; height:3px; border-radius:50%; background:#fff; animation:starTwinkle 3.4s ease-in-out infinite; animation-delay:1.3s;"></div>
+  </div>
+
+  <div style="position:absolute; top:calc(50% - 210px); width:230px; height:230px; border-radius:50%; background:radial-gradient(circle, rgba(232,180,216,0.24), transparent 72%); filter:blur(18px); animation:pulseGlow 4.5s ease-in-out infinite; pointer-events:none;"></div>
+
+  <div style="position:relative; width:190px; height:190px; animation:introBob 3.2s ease-in-out infinite;">
+    <svg viewBox="0 0 200 200" width="190" height="190" style="overflow:visible;">
+      <ellipse cx="100" cy="150" rx="52" ry="38" fill="#f3e9f6"/>
+      <g style="transform-origin:64px 132px; animation:introWave 1.4s ease-in-out infinite; animation-delay:0.6s;">
+        <ellipse cx="58" cy="130" rx="12" ry="20" fill="#f3e9f6"/>
+        <ellipse cx="52" cy="110" rx="8" ry="8" fill="#f6dfe9"/>
+      </g>
+      <ellipse cx="140" cy="140" rx="12" ry="18" fill="#f3e9f6"/>
+      <ellipse cx="62" cy="52" rx="12" ry="34" fill="#f3e9f6" transform="rotate(-12 62 52)"/>
+      <ellipse cx="66" cy="55" rx="6" ry="24" fill="#f6b8d6" transform="rotate(-12 66 55)"/>
+      <ellipse cx="128" cy="50" rx="12" ry="34" fill="#f3e9f6" transform="rotate(10 128 50)"/>
+      <ellipse cx="126" cy="53" rx="6" ry="24" fill="#f6b8d6" transform="rotate(10 126 53)"/>
+      <circle cx="100" cy="98" r="46" fill="#f3e9f6"/>
+      <circle cx="76" cy="112" r="9" fill="#f6b8d6" opacity="0.65"/>
+      <circle cx="124" cy="112" r="9" fill="#f6b8d6" opacity="0.65"/>
+      <g style="transform-origin:84px 92px; animation:introBlink 3.6s ease-in-out infinite;">
+        <circle cx="84" cy="92" r="5.5" fill="#2a1c3a"/>
+      </g>
+      <g style="transform-origin:116px 92px; animation:introBlink 3.6s ease-in-out infinite;">
+        <circle cx="116" cy="92" r="5.5" fill="#2a1c3a"/>
+      </g>
+      <path d="M94 106 Q100 112 106 106" stroke="#2a1c3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="100" cy="100" rx="4" ry="3" fill="#e8b4d8"/>
+      <g font-size="20" style="animation:introSparkle 1.8s ease-in-out infinite;">
+        <text x="150" y="60">✨</text>
+      </g>
+      <g font-size="16" style="animation:introSparkle 2.2s ease-in-out infinite; animation-delay:0.6s;">
+        <text x="30" y="80">✨</text>
+      </g>
+    </svg>
+  </div>
+
+  <div style="margin-top:24px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; letter-spacing:0.35em; text-transform:uppercase; color:#e8b4d8; opacity:0; animation:introFadeUp 0.7s ease forwards; animation-delay:0.4s;">✦ Chào em ✦</div>
+  <div style="margin-top:12px; font-family:'Cormorant Garamond',serif; font-size:clamp(34px,9vw,56px); font-weight:600; line-height:1.15; background:linear-gradient(90deg,#f3e9f6,#e8b4d8,#f3e9f6); background-size:200% auto; -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmerText 6s linear infinite, introFadeUp 0.7s ease forwards; animation-delay:0s, 0.8s; opacity:0;">Chúc mừng sinh nhật</div>
+  <div style="margin-top:16px; font-family:'Cormorant Garamond',serif; font-style:italic; font-size:16px; color:rgba(243,233,246,0.75); opacity:0; animation:introFadeUp 0.7s ease forwards; animation-delay:1.3s;">có một điều bất ngờ đang chờ em ở đây...</div>
+
+  <div style="margin-top:40px; display:flex; gap:8px; opacity:0; animation:introFadeUp 0.7s ease forwards; animation-delay:1.8s;">
+    <div style="width:6px; height:6px; border-radius:50%; background:#e8b4d8; animation:introDot 1.2s ease-in-out infinite;"></div>
+    <div style="width:6px; height:6px; border-radius:50%; background:#e8b4d8; animation:introDot 1.2s ease-in-out infinite; animation-delay:0.2s;"></div>
+    <div style="width:6px; height:6px; border-radius:50%; background:#e8b4d8; animation:introDot 1.2s ease-in-out infinite; animation-delay:0.4s;"></div>
+  </div>
+  <div style="position:absolute; bottom:calc(env(safe-area-inset-bottom,0px) + 26px); font-size:10.5px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(243,233,246,0.45); border:1px solid rgba(232,180,216,0.3); padding:8px 18px; border-radius:999px; background:rgba(255,255,255,0.04); backdrop-filter:blur(6px); opacity:0; animation:introFadeUp 0.7s ease forwards; animation-delay:2.2s;">chạm để bỏ qua</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MEMORY_DEFS = [
+    { tag:'Kỷ niệm 01', title:'Ngày đầu gặp nhau', body:'Khoảnh khắc mọi thứ bắt đầu — một cái nhìn, một nụ cười, và cả thế giới bỗng khác đi.', placeholder:'Ảnh: ngày đầu gặp nhau', assetDir:'assets/cards/01-ngay-dau-gap-nhau', photos:['photo.webp','photo-2.jpg','photo-3.jpg','photo-4.jpeg'] },
+    { tag:'Kỷ niệm 02', title:'Chuyến đi đáng nhớ', body:'Những nơi mình đã cùng đi qua, những câu chuyện chỉ hai đứa mình biết.', placeholder:'Ảnh: chuyến đi cùng nhau', assetDir:'assets/cards/02-chuyen-di-dang-nho', photos:['photo.jpeg','photo-2.jpeg','photo-3.jpeg','photo-4.jpeg'] },
+    { tag:'Kỷ niệm 03', title:'Những bữa ăn vui vẻ', body:'Không cần gì cao sang, chỉ cần ngồi cạnh nhau là đủ ấm áp.', placeholder:'Ảnh: bữa ăn cùng nhau', assetDir:'assets/cards/03-nhung-bua-an-vui-ve', photos:['photo.jpeg','photo-2.jpeg','photo-3.jpeg','photo-4.jpeg'] },
+    { tag:'Kỷ niệm 04', title:'Lúc em cười thật tươi', body:'Nụ cười của em luôn là điều đẹp nhất anh muốn giữ lại.', placeholder:'Ảnh: em cười thật tươi', assetDir:'assets/cards/04-luc-em-cuoi-that-tuoi', photos:['photo.jpeg','photo-2.jpeg','photo-3.jpeg','photo-4.jpeg'] },
+    { tag:'Kỷ niệm 05', title:'Và bây giờ, bên nhau', body:'Cảm ơn em vì đã luôn ở đây. Còn rất nhiều kỷ niệm đang chờ mình phía trước.', placeholder:'Ảnh: hiện tại của hai đứa', assetDir:'assets/cards/05-va-bay-gio-ben-nhau', photos:['photo.jpeg','photo-2.jpeg','photo-3.jpeg','photo-4.jpeg'] },
+  ];
+  var CRITTER_EMOJIS = ['🐰','🐱','🦊','🐶','🐻','🦋'];
+  var CONFETTI_COLORS = ['#e8b4d8','#ffd9a0','#c9a8ff','#f3e9f6','#8fd3c7'];
+  var CARD_ACCENTS = ['#c9457a','#c98a2e','#6f4fc9','#1f9b82','#c9457a'];
+  var IMAGE_EXTS = ['webp','jpg','jpeg','png','gif'];
+  var AUDIO_EXTS = ['mp3','m4a','ogg','wav'];
+  var VIDEO_EXTS = ['mp4','webm','mov'];
+
+  function findFirstImage(basePath, exts, onFound, onNotFound){
+    var i = 0;
+    function tryNext(){
+      if (i >= exts.length) { onNotFound(); return; }
+      var url = basePath + '.' + exts[i++];
+      var img = new Image();
+      img.onload = function(){ onFound(url); };
+      img.onerror = tryNext;
+      img.src = url;
+    }
+    tryNext();
+  }
+
+  // knownFiles (already confirmed to exist, e.g. from MEMORY_DEFS.photos) are used as-is with
+  // zero network probing; only slots past the known list are guessed by extension, so dropping
+  // in a new photo-N later only costs probing for that one new slot, not the ones already known.
+  function findImageSequence(assetDir, exts, onDone, knownFiles){
+    var results = (knownFiles || []).map(function(f){ return assetDir + '/' + f; });
+    function tryIndex(n){
+      var base = n === 1 ? assetDir + '/photo' : assetDir + '/photo-' + n;
+      findFirstImage(base, exts, function(url){
+        results.push(url);
+        if (n < 12) tryIndex(n + 1); else onDone(results);
+      }, function(){ onDone(results); });
+    }
+    tryIndex(results.length + 1);
+  }
+
+  function findFirstMedia(el, basePath, exts, onFound, onNotFound){
+    var i = 0;
+    function cleanup(){
+      el.removeEventListener('error', onErr);
+      el.removeEventListener('loadedmetadata', onOk);
+    }
+    function onOk(){ cleanup(); onFound(el.src); }
+    function onErr(){ if (i < exts.length) attempt(); else { cleanup(); onNotFound(); } }
+    function attempt(){
+      el.src = basePath + '.' + exts[i++];
+      el.load();
+    }
+    el.addEventListener('error', onErr);
+    el.addEventListener('loadedmetadata', onOk);
+    attempt();
+  }
+
+  var revealed = [false,false,false,false,false];
+  var playing = false;
+  var autoScroll = false;
+  var autoScrollRaf = null;
+  var confettiSeq = 0;
+  var memoryRefs = [];
+
+  function $(sel, root){ return (root||document).querySelector(sel); }
+
+  // ---------- Intro ----------
+  var introEl = $('#intro');
+  var introDismissed = false;
+  function dismissIntro(){
+    if (introDismissed) return;
+    introDismissed = true;
+    introEl.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    introEl.style.opacity = '0';
+    introEl.style.transform = 'scale(1.03)';
+    setTimeout(function(){
+      introEl.style.display = 'none';
+    }, 620);
+  }
+  function tryStartAudioFromGesture(){
+    if (audioEl && audioEl.src && audioEl.paused) {
+      audioEl.play().then(function(){ setPlaying(true); setAutoScroll(true); }).catch(function(){});
+    }
+  }
+  introEl.addEventListener('click', function(){ dismissIntro(); tryStartAudioFromGesture(); });
+  introEl.addEventListener('touchend', function(e){ e.preventDefault(); dismissIntro(); tryStartAudioFromGesture(); }, { passive:false });
+  setTimeout(dismissIntro, 3600);
+
+  // ---------- Background decor ----------
+  function buildStars(){
+    var layer = $('#starsLayer');
+    var frag = document.createDocumentFragment();
+    for (var i=0;i<40;i++){
+      var d = document.createElement('div');
+      var size = 1 + Math.round(Math.random()*2);
+      d.style.cssText = 'position:fixed; left:'+(Math.random()*100).toFixed(2)+'%; top:'+(Math.random()*100).toFixed(2)+'%; width:'+size+'px; height:'+size+'px; border-radius:50%; background:#fff; animation:starTwinkle '+(2+Math.random()*3).toFixed(2)+'s ease-in-out infinite; animation-delay:'+(Math.random()*4).toFixed(2)+'s; pointer-events:none;';
+      frag.appendChild(d);
+    }
+    layer.appendChild(frag);
+  }
+
+  function buildCritters(){
+    var layer = $('#crittersLayer');
+    var frag = document.createDocumentFragment();
+    CRITTER_EMOJIS.forEach(function(emoji, i){
+      var d = document.createElement('div');
+      var left = 8 + ((i*17) % 84);
+      var top = 10 + ((i*29) % 78);
+      var size = 26 + (i%3)*8;
+      var duration = 3.5 + (i%4)*0.6;
+      d.style.cssText = 'position:absolute; left:'+left+'%; top:'+top+'%; font-size:'+size+'px; opacity:0.45; animation:critterBounce '+duration+'s ease-in-out infinite; animation-delay:'+(i*0.4)+'s; pointer-events:none; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.35));';
+      d.textContent = emoji;
+      frag.appendChild(d);
+    });
+    layer.appendChild(frag);
+  }
+
+  function buildParticles(){
+    var layer = $('#particlesLayer');
+    var frag = document.createDocumentFragment();
+    for (var i=0;i<30;i++){
+      var d = document.createElement('div');
+      var size = 3 + Math.round(Math.random()*6);
+      d.style.cssText = 'position:absolute; left:'+(Math.random()*100).toFixed(2)+'%; bottom:-5%; width:'+size+'px; height:'+size+'px; border-radius:50%; background:radial-gradient(circle, rgba(255,225,180,0.9) 0%, rgba(232,180,216,0.5) 55%, rgba(232,180,216,0) 75%); filter:blur(0.4px); animation:drift '+(10+Math.round(Math.random()*14))+'s linear infinite; animation-delay:'+Math.round(Math.random()*14)+'s; pointer-events:none;';
+      frag.appendChild(d);
+    }
+    layer.appendChild(frag);
+  }
+
+  function spawnConfetti(x, y){
+    var docH = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docH > 0 ? Math.min(1, window.scrollY / docH) : 0;
+    var count = 10 + Math.round(progress*18);
+    var layer = $('#confettiLayer');
+    for (var i=0;i<count;i++){
+      (function(){
+        var angle = Math.random()*Math.PI*2;
+        var dist = 60 + Math.random()*140;
+        var dx = (Math.cos(angle)*dist).toFixed(1)+'px';
+        var dy = (Math.sin(angle)*dist+80).toFixed(1)+'px';
+        var rot = (Math.random()*480-240).toFixed(0)+'deg';
+        var duration = (0.9+Math.random()*0.6).toFixed(2);
+        var size = 5+Math.random()*5;
+        var size2 = 5+Math.random()*9;
+        var radius = Math.random()>0.5 ? '50%' : '2px';
+        var color = CONFETTI_COLORS[Math.floor(Math.random()*CONFETTI_COLORS.length)];
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed; left:'+x+'px; top:'+y+'px; width:'+size+'px; height:'+size2+'px; background:'+color+'; border-radius:'+radius+'; pointer-events:none; --dx:'+dx+'; --dy:'+dy+'; --rot:'+rot+'; animation:confettiFall '+duration+'s ease-out forwards;';
+        layer.appendChild(d);
+        setTimeout(function(){ d.remove(); }, duration*1000+80);
+      })();
+    }
+  }
+
+  document.getElementById('app').addEventListener('click', function(e){
+    if (e.target.closest('button, input, a')) return;
+    spawnConfetti(e.clientX, e.clientY);
+  });
+
+  // ---------- Hero tilt + global holo-foil tilt (drives all TCG-style cards) ----------
+  var tiltWrap = $('#heroTiltWrap');
+  var rootEl = document.documentElement;
+  function applyTilt(x, y){
+    tiltWrap.style.transform = 'perspective(900px) rotateY('+(x*8).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';
+    rootEl.style.setProperty('--tcg-x', x.toFixed(3));
+    rootEl.style.setProperty('--tcg-y', y.toFixed(3));
+  }
+  window.addEventListener('mousemove', function(e){
+    var x = (e.clientX/window.innerWidth - 0.5)*2;
+    var y = (e.clientY/window.innerHeight - 0.5)*2;
+    applyTilt(x,y);
+  });
+  function onOrient(e){
+    var x = Math.max(-1, Math.min(1, (e.gamma||0)/30));
+    var y = Math.max(-1, Math.min(1, (e.beta||0)/30));
+    applyTilt(x,y);
+  }
+
+  // ---------- Memories ----------
+  var FOIL_BG = 'repeating-linear-gradient(115deg, #ff9bd2 0%, #ffe29b 12%, #9bffcf 24%, #9bd2ff 36%, #cf9bff 48%, #ff9bd2 60%)';
+  function foilLayerStyle(){
+    return 'position:absolute; inset:0; border-radius:16px; pointer-events:none; mix-blend-mode:color-dodge;'+
+      'opacity:calc(0.3 + (var(--tcg-x,0) * var(--tcg-x,0) + var(--tcg-y,0) * var(--tcg-y,0)) * 0.35);'+
+      'background-image:'+FOIL_BG+'; background-size:250% 250%;'+
+      'background-position:calc(50% + var(--tcg-x,0) * 40%) calc(50% + var(--tcg-y,0) * 40%);'+
+      'transition:background-position .12s ease-out, opacity .12s ease-out;';
+  }
+  function glareLayerStyle(){
+    return 'position:absolute; inset:0; border-radius:16px; pointer-events:none; mix-blend-mode:overlay; opacity:0.65;'+
+      'background-image:radial-gradient(circle at calc(50% + var(--tcg-x,0) * 45%) calc(50% + var(--tcg-y,0) * 45%), rgba(255,255,255,0.55), transparent 55%);'+
+      'transition:background-position .12s ease-out;';
+  }
+
+  function buildMemories(){
+    var root = $('#memoriesRoot');
+    var frag = document.createDocumentFragment();
+
+    MEMORY_DEFS.forEach(function(m, i){
+      var floatDelay = (i*0.6).toFixed(1);
+      var num = '0'+(i+1)+'/05';
+
+      var section = document.createElement('section');
+      section.setAttribute('data-screen', 'memory-'+(i+1));
+      section.style.cssText = 'min-height:100vh; display:flex; align-items:center; justify-content:center; padding:80px 24px; opacity:0.15; transition:opacity 0.1s linear;';
+
+      var wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex; flex-direction:column; align-items:center; text-align:center; gap:36px; max-width:640px; width:100%;';
+
+      var cardOuter = document.createElement('div');
+      cardOuter.style.cssText = 'flex:none; width:300px; max-width:80vw; height:420px; perspective:1400px; cursor:pointer; animation:floatCard 6s ease-in-out infinite; animation-delay:'+floatDelay+'s;';
+
+      var tiltLayer = document.createElement('div');
+      tiltLayer.style.cssText = 'width:100%; height:100%; transform-style:preserve-3d; transition:transform .15s ease-out; transform:rotateX(calc(var(--tcg-y,0) * -8deg)) rotateY(calc(var(--tcg-x,0) * 10deg));';
+
+      var cardInner = document.createElement('div');
+      cardInner.style.cssText = 'position:relative; width:100%; height:100%; transition:transform 0.9s cubic-bezier(.2,.8,.2,1); transform-style:preserve-3d;';
+
+      var accent = CARD_ACCENTS[i];
+
+      var front = document.createElement('div');
+      front.style.cssText = 'position:absolute; inset:0; backface-visibility:hidden; border-radius:20px; padding:6px; background:linear-gradient(120deg,#ffffff,#d7d2e0,#fff,#e7d9ee,#fff); background-size:300% 300%; animation:holoSheen 5s linear infinite; box-shadow:0 25px 50px -18px rgba(0,0,0,0.7);';
+      front.innerHTML = '<div style="position:relative; width:100%; height:100%; border-radius:16px; background:linear-gradient(180deg,#f8f2e4,#efe6d2); display:flex; flex-direction:column; overflow:hidden; color:#2a2018; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);">'+
+        '<div style="display:flex; align-items:center; justify-content:space-between; padding:10px 12px 4px;">'+
+          '<span style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; background:'+accent+'; color:#fff; padding:3px 10px; border-radius:999px;">Bí mật</span>'+
+          '<span style="display:flex; align-items:center; gap:5px; font-size:15px; font-weight:700; color:'+accent+';">'+num+
+            '<span style="width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, '+accent+' 70%); display:inline-block; border:1px solid rgba(0,0,0,0.15);"></span>'+
+          '</span>'+
+        '</div>'+
+        '<div style="position:relative; margin:2px 10px 0; flex:1; min-height:0; border-radius:10px; overflow:hidden; background:radial-gradient(circle at 50% 40%, #2a1c3a, #150e1c 75%); border:1px solid rgba(0,0,0,0.15); display:flex; align-items:center; justify-content:center;">'+
+          '<div style="position:absolute; inset:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 14px);"></div>'+
+          '<div style="font-family:\'Cormorant Garamond\',serif; font-size:58px; color:'+accent+'; animation:qPulse 2.6s ease-in-out infinite; text-shadow:0 0 20px rgba(0,0,0,0.5);">?</div>'+
+          '<div style="'+foilLayerStyle()+'"></div>'+
+          '<div style="'+glareLayerStyle()+'"></div>'+
+        '</div>'+
+        '<div style="padding:10px 12px 2px;">'+
+          '<div style="display:flex; align-items:center; justify-content:space-between;">'+
+            '<span style="display:flex; align-items:center; gap:6px; font-weight:600; font-size:13px;"><span style="width:13px; height:13px; border-radius:50%; background:'+accent+'; display:inline-block;"></span>Chạm để mở</span>'+
+            '<span style="font-size:14px; font-weight:700; color:'+accent+';">→</span>'+
+          '</div>'+
+          '<div style="font-size:10.5px; color:rgba(42,32,24,0.55); margin-top:3px;">Một kỷ niệm đang chờ được kể lại.</div>'+
+        '</div>'+
+        '<div style="display:flex; align-items:center; justify-content:space-around; border-top:1px solid rgba(0,0,0,0.1); padding:6px 8px; font-size:9px; text-transform:uppercase; letter-spacing:0.06em; color:rgba(42,32,24,0.45);">'+
+          '<span>Kỷ niệm '+num+'</span><span>·</span><span>Chưa mở</span><span>·</span><span>♥</span>'+
+        '</div>'+
+      '</div>';
+
+      var back = document.createElement('div');
+      back.style.cssText = 'position:absolute; inset:0; backface-visibility:hidden; transform:rotateY(180deg); border-radius:20px; padding:6px; background:linear-gradient(135deg,#fff,#e6e0ee,#fff,#f2e6d8,#fff); background-size:300% 300%; animation:holoSheen 6s linear infinite; box-shadow:0 25px 50px -18px rgba(0,0,0,0.7);';
+
+      var photoBox = document.createElement('div');
+      photoBox.style.cssText = 'position:relative; width:100%; height:100%; border-radius:16px; overflow:hidden; background:linear-gradient(180deg,#f8f2e4,#efe6d2); display:flex; flex-direction:column; color:#2a2018; box-shadow:inset 0 0 0 1px rgba(0,0,0,0.08);';
+
+      var backTopBar = document.createElement('div');
+      backTopBar.style.cssText = 'display:flex; align-items:center; justify-content:space-between; padding:10px 12px 4px;';
+      backTopBar.innerHTML =
+        '<span style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; background:'+accent+'; color:#fff; padding:3px 10px; border-radius:999px;">'+m.tag+'</span>'+
+        '<span style="display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:'+accent+'; letter-spacing:0.04em;">YÊU'+
+          '<span style="width:15px; height:15px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff, '+accent+' 70%); display:inline-block; border:1px solid rgba(0,0,0,0.15);"></span>'+
+        '</span>';
+
+      var backNameRow = document.createElement('div');
+      backNameRow.style.cssText = 'padding:0 12px 6px;';
+      backNameRow.innerHTML = '<div style="font-family:\'Cormorant Garamond\',serif; font-size:22px; font-weight:600; line-height:1.15;">'+m.title+'</div>';
+
+      var artPanel = document.createElement('div');
+      artPanel.style.cssText = 'position:relative; margin:0 10px; flex:1; min-height:0; border-radius:10px; overflow:hidden; border:1px solid rgba(0,0,0,0.15);';
+
+      var photoArea = document.createElement('div');
+      photoArea.style.cssText = 'width:100%; height:100%; position:relative; background:#1c1327 center/cover no-repeat; display:flex; align-items:center; justify-content:center;';
+
+      var uploadHint = document.createElement('div');
+      uploadHint.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:8px; color:rgba(243,233,246,0.4); font-size:12px; letter-spacing:0.1em; padding:16px; text-align:center;';
+      uploadHint.innerHTML = '<span style="font-size:26px;">📷</span><span>'+m.placeholder+'</span>';
+      photoArea.appendChild(uploadHint);
+
+      var photoFoil = document.createElement('div');
+      photoFoil.style.cssText = foilLayerStyle().replace('opacity:calc(0.3', 'opacity:calc(0.16');
+      var photoGlare = document.createElement('div');
+      photoGlare.style.cssText = glareLayerStyle();
+      photoArea.appendChild(photoFoil);
+      photoArea.appendChild(photoGlare);
+      artPanel.appendChild(photoArea);
+
+      function setPhoto(src){
+        photoArea.style.backgroundImage = 'url("'+src+'")';
+        uploadHint.style.display = 'none';
+      }
+
+      var slideDots = document.createElement('div');
+      slideDots.style.cssText = 'position:absolute; left:0; right:0; bottom:8px; display:flex; justify-content:center; gap:5px; z-index:2;';
+      artPanel.appendChild(slideDots);
+
+      function startSlideshow(urls){
+        uploadHint.style.display = 'none';
+        var layerCss = 'position:absolute; inset:0; background-size:cover; background-position:center; transition:opacity 1.1s ease;';
+        var layerA = document.createElement('div');
+        var layerB = document.createElement('div');
+        layerA.style.cssText = layerCss + 'opacity:1;';
+        layerB.style.cssText = layerCss + 'opacity:0;';
+        layerA.style.backgroundImage = 'url("'+urls[0]+'")';
+        photoArea.insertBefore(layerB, uploadHint);
+        photoArea.insertBefore(layerA, layerB);
+
+        urls.forEach(function(){
+          var dot = document.createElement('span');
+          dot.style.cssText = 'width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,0.4); transition:background .3s ease, transform .3s ease;';
+          slideDots.appendChild(dot);
+        });
+        function markActive(idx){
+          Array.prototype.forEach.call(slideDots.children, function(dot, di){
+            dot.style.background = di === idx ? '#fff' : 'rgba(255,255,255,0.4)';
+            dot.style.transform = di === idx ? 'scale(1.3)' : 'scale(1)';
+          });
+        }
+        markActive(0);
+
+        var idx = 0;
+        var showingA = true;
+        setInterval(function(){
+          idx = (idx + 1) % urls.length;
+          var nextLayer = showingA ? layerB : layerA;
+          var curLayer = showingA ? layerA : layerB;
+          nextLayer.style.backgroundImage = 'url("'+urls[idx]+'")';
+          nextLayer.style.opacity = '1';
+          curLayer.style.opacity = '0';
+          showingA = !showingA;
+          markActive(idx);
+        }, 3400);
+      }
+
+      findImageSequence(m.assetDir, IMAGE_EXTS, function(urls){
+        if (!urls.length) return; // no photo dropped in assetDir yet, keep placeholder
+        if (urls.length === 1) { setPhoto(urls[0]); return; }
+        startSlideshow(urls);
+      }, m.photos);
+
+      var attackRow = document.createElement('div');
+      attackRow.style.cssText = 'padding:8px 12px 2px;';
+      attackRow.innerHTML =
+        '<div style="display:flex; align-items:center; justify-content:space-between;">'+
+          '<span style="display:flex; align-items:center; gap:6px; font-weight:700; font-size:13px;"><span style="width:13px; height:13px; border-radius:50%; background:'+accent+'; display:inline-block;"></span>'+m.tag+'</span>'+
+          '<span style="font-size:14px; font-weight:700; color:'+accent+';">∞</span>'+
+        '</div>'+
+        '<div style="font-size:11px; line-height:1.5; color:rgba(42,32,24,0.7); margin-top:3px;">'+m.body+'</div>';
+
+      var footerBar = document.createElement('div');
+      footerBar.style.cssText = 'display:flex; align-items:center; justify-content:space-around; border-top:1px solid rgba(0,0,0,0.1); padding:6px 8px; font-size:9px; text-transform:uppercase; letter-spacing:0.05em; color:rgba(42,32,24,0.45);';
+      footerBar.innerHTML = '<span>yêu ×∞</span><span>·</span><span>nhớ luôn</span><span>·</span><span>bên nhau ♥♥♥</span>';
+
+      var creditLine = document.createElement('div');
+      creditLine.style.cssText = 'text-align:center; font-size:8.5px; font-style:italic; letter-spacing:0.04em; color:rgba(42,32,24,0.35); padding:2px 8px 6px;';
+      creditLine.textContent = 'Illus. Hòa · ' + num;
+
+      photoBox.appendChild(backTopBar);
+      photoBox.appendChild(backNameRow);
+      photoBox.appendChild(artPanel);
+      photoBox.appendChild(attackRow);
+      photoBox.appendChild(footerBar);
+      photoBox.appendChild(creditLine);
+      back.appendChild(photoBox);
+
+      cardInner.appendChild(front);
+      cardInner.appendChild(back);
+      tiltLayer.appendChild(cardInner);
+      cardOuter.appendChild(tiltLayer);
+
+      cardOuter.addEventListener('click', function(){
+        if (revealed[i]) return;
+        revealed[i] = true;
+        cardInner.style.transform = 'rotateY(180deg)';
+        back.style.animation = 'revealPop 0.5s ease-out';
+      });
+
+      var textCol = document.createElement('div');
+      textCol.style.cssText = 'display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; max-width:480px;';
+      textCol.innerHTML =
+        '<div style="font-family:\'Cormorant Garamond\',serif; font-style:italic; font-size:14px; letter-spacing:0.25em; text-transform:uppercase; color:#e8b4d8;">'+m.tag+'</div>'+
+        '<div style="font-family:\'Cormorant Garamond\',serif; font-size:clamp(28px,4vw,42px); font-weight:600; color:#f9ecff;">'+m.title+'</div>'+
+        '<div style="font-size:16px; line-height:1.7; color:rgba(243,233,246,0.75);">'+m.body+'</div>';
+
+      wrap.appendChild(cardOuter);
+      wrap.appendChild(textCol);
+      section.appendChild(wrap);
+      frag.appendChild(section);
+      memoryRefs.push(section);
+    });
+
+    root.appendChild(frag);
+  }
+
+  // ---------- Finale montage (reel of every photo from every memory card) ----------
+  function buildFinaleMontage(){
+    var track = $('#finaleMontageTrack');
+    if (!track) return;
+    var urls = [];
+    MEMORY_DEFS.forEach(function(m){
+      (m.photos || []).forEach(function(p){ urls.push(m.assetDir + '/' + p); });
+    });
+    if (!urls.length) return;
+    var loopUrls = urls.concat(urls); // duplicated so the scroll can loop seamlessly
+    var frag = document.createDocumentFragment();
+    loopUrls.forEach(function(src, i){
+      var tile = document.createElement('div');
+      var rotate = (i % 2 === 0) ? '-2.5deg' : '2.5deg';
+      tile.style.cssText = 'flex:none; background:#f8f2e4; padding:5px; border-radius:10px; box-shadow:0 10px 24px -10px rgba(0,0,0,0.6); transform:rotate('+rotate+');';
+      var img = document.createElement('img');
+      img.src = src;
+      img.loading = 'lazy';
+      img.alt = '';
+      img.style.cssText = 'display:block; height:130px; width:auto; border-radius:6px; object-fit:cover;';
+      tile.appendChild(img);
+      frag.appendChild(tile);
+    });
+    track.appendChild(frag);
+    var duration = Math.max(24, urls.length * 3);
+    track.style.animation = 'marqueeScroll ' + duration + 's linear infinite';
+  }
+
+  // ---------- Scroll reveal ----------
+  function updateReveals(){
+    var vh = window.innerHeight;
+    memoryRefs.forEach(function(el){
+      var r = el.getBoundingClientRect();
+      var center = r.top + r.height/2;
+      var progress = Math.max(0, Math.min(1, 1 - Math.abs(center - vh/2) / (vh*0.7)));
+      var rotate = (1-progress) * (center < vh/2 ? 10 : -10);
+      el.style.opacity = String(0.15 + progress*0.85);
+      el.style.transform = 'perspective(1200px) rotateX('+rotate+'deg) translateY('+((1-progress)*40)+'px)';
+    });
+  }
+  var scrollTicking = false;
+  window.addEventListener('scroll', function(){
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function(){ updateReveals(); scrollTicking = false; });
+  }, { passive:true });
+
+  // ---------- Enter / unlock ----------
+  var enterBtn = $('#enterBtn');
+  var scrollHint = $('#scrollHint');
+  enterBtn.addEventListener('click', function(){
+    enterBtn.style.display = 'none';
+    scrollHint.style.display = 'block';
+    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission().then(function(r){
+        if (r === 'granted') window.addEventListener('deviceorientation', onOrient);
+      }).catch(function(){});
+    } else {
+      window.addEventListener('deviceorientation', onOrient);
+    }
+    var a = $('#audioEl');
+    if (a && a.src) {
+      a.play().then(function(){ setPlaying(true); setAutoScroll(true); }).catch(function(){});
+    }
+  });
+
+  // ---------- Audio (auto-loads assets/audio/background.*, no upload UI) ----------
+  var audioEl = $('#audioEl');
+  var playBtn = $('#playBtn');
+  function setPlaying(v){
+    playing = v;
+    playBtn.textContent = v ? '❚❚' : '▶';
+  }
+  findFirstMedia(audioEl, 'assets/audio/background', AUDIO_EXTS, function(){
+    playBtn.style.display = 'inline-block';
+  }, function(){ /* no file dropped in assets/audio/ yet */ });
+  playBtn.addEventListener('click', function(){
+    if (!audioEl.src) return;
+    if (playing) { audioEl.pause(); setPlaying(false); stopAutoScroll(); }
+    else { audioEl.play().then(function(){ setPlaying(true); setAutoScroll(true); }).catch(function(){}); }
+  });
+
+  // ---------- Video background (auto-loads assets/video/background.*, no upload UI) ----------
+  var bgVideo = $('#bgVideo');
+  findFirstMedia(bgVideo, 'assets/video/background', VIDEO_EXTS, function(){
+    bgVideo.style.opacity = '0.4';
+    bgVideo.play().catch(function(){});
+  }, function(){ /* no file dropped in assets/video/ yet */ });
+
+  // ---------- Auto scroll ----------
+  var autoScrollBtn = $('#autoScrollBtn');
+  function setAutoScroll(v){
+    autoScroll = v;
+    autoScrollBtn.textContent = v ? '⏸ Dừng cuộn' : '▼ Tự cuộn';
+    autoScrollBtn.style.background = v ? 'rgba(232,180,216,0.25)' : 'rgba(255,255,255,0.08)';
+    if (v) runAutoScroll();
+  }
+  function runAutoScroll(){
+    function step(){
+      if (!autoScroll) return;
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      if (window.scrollY >= maxY - 2) { setAutoScroll(false); return; }
+      if (audioEl && audioEl.src && audioEl.duration && !audioEl.paused) {
+        window.scrollTo(0, (audioEl.currentTime/audioEl.duration) * maxY);
+      } else {
+        window.scrollBy(0, 1.1);
+      }
+      autoScrollRaf = requestAnimationFrame(step);
+    }
+    autoScrollRaf = requestAnimationFrame(step);
+  }
+  autoScrollBtn.addEventListener('click', function(){ setAutoScroll(!autoScroll); });
+  function stopAutoScroll(){ if (autoScroll) setAutoScroll(false); }
+  window.addEventListener('wheel', stopAutoScroll, { passive:true });
+  window.addEventListener('touchstart', stopAutoScroll, { passive:true });
+  window.addEventListener('keydown', stopAutoScroll);
+
+  // ---------- Init ----------
+  buildStars();
+  buildCritters();
+  buildParticles();
+  buildMemories();
+  buildFinaleMontage();
+  updateReveals();
+})();
+</script>
+</body>
+</html>
